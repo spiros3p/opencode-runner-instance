@@ -46,4 +46,5 @@ esac
 # Idempotent: rerunning resets the same port mapping.
 echo "tailscale serve --https=$TAILSCALE_HTTPS_PORT $SERVE_TARGET (container $TAILSCALE_CONTAINER)"
 docker exec "$TAILSCALE_CONTAINER" tailscale serve --bg --https="$TAILSCALE_HTTPS_PORT" "$SERVE_TARGET"
+docker exec tailscale tailscale serve --bg --https=4096 4096
 docker exec "$TAILSCALE_CONTAINER" tailscale serve status
