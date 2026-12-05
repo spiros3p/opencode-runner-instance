@@ -22,15 +22,15 @@ RUN userdel -r node 2>/dev/null; groupdel node 2>/dev/null; \
 
 # V2 CLI lives in @opencode/cli. The legacy `opencode-ai` npm package stops at
 # 1.19.6 and cannot reach the Go provider API (stable x-opencode-session header).
-ARG OPENCODE_VERSION=2.3.2
+ARG OPENCODE_VERSION=2.4.5
 RUN npm install -g --no-fund --no-audit "@opencode/cli@${OPENCODE_VERSION}" \
      && opencode --version
 
 # code-server stays in the image; ENABLE_CODE_SERVER decides if it runs.
 # Digests copied from GitHub release asset metadata for v4.145.0.
-ARG CODE_SERVER_VERSION=4.145.0
-ARG CS_SHA_AMD64=771bf6038658034d7caf509fcc44af50f0b8bdac5e738177b6cf9c4181dd3382
-ARG CS_SHA_ARM64=425d3bc5167c85dc070427d2aa93760083b02aec852ea9ce75c2906c99138f45
+ARG CODE_SERVER_VERSION=4.146.0
+ARG CS_SHA_AMD64=cf7e82ca5fe1df664d43a43d900c3c9710f8f3403a5e8d0e18f6a12d10d7401b
+ARG CS_SHA_ARM64=3df88f7f1feecce3583ab0109c5f6bf14f90ae3a44939b4257ccd9850ef37a6e
 RUN CS_ARCH="$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')" \
      && case "$CS_ARCH" in \
           amd64) CS_SHA="$CS_SHA_AMD64" ;; \
@@ -48,9 +48,9 @@ RUN CS_ARCH="$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')" \
 # GitHub CLI, for gh commands inside the container. Pinned version, digests
 # from the release checksums file for v2.105.0. gh reads GH_TOKEN, which the
 # entrypoint exports from FETCH_GITHUB_TOKEN.
-ARG GH_VERSION=2.105.0
-ARG GH_SHA_AMD64=79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
-ARG GH_SHA_ARM64=b1278c75107423d818f1937fd92cafc9e5e9b606631568f68d7fb816f5885a02
+ARG GH_VERSION=2.106.1
+ARG GH_SHA_AMD64=1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d
+ARG GH_SHA_ARM64=b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7765c38fd78a97e0
 RUN GH_ARCH="$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')" \
      && case "$GH_ARCH" in \
           amd64) GH_SHA="$GH_SHA_AMD64" ;; \
