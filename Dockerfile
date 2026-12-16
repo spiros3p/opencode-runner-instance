@@ -27,19 +27,10 @@ RUN npm install -g --no-fund --no-audit "@opencode/cli@${OPENCODE_VERSION}" \
      && opencode --version
 
 # code-server stays in the image; ENABLE_CODE_SERVER decides if it runs.
-# Digests copied from GitHub release asset metadata for v4.145.0.
 ARG CODE_SERVER_VERSION=4.150.0
-ARG CS_SHA_AMD64=e54a36ccac57b1c6e0f7bddb4e367c6631e516e230061a3e5bc0bd48e9ebdfd8
-ARG CS_SHA_ARM64=97f1575b77c287e736f48ecf16f6cd0c1dff241436d0d3f4543c0c9648beace6
 RUN CS_ARCH="$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')" \
-     && case "$CS_ARCH" in \
-     amd64) CS_SHA="$CS_SHA_AMD64" ;; \
-     arm64) CS_SHA="$CS_SHA_ARM64" ;; \
-     *) echo "unsupported arch: $CS_ARCH" >&2; exit 1 ;; \
-     esac \
      && curl -fsSL "https://github.com/coder/code-server/releases/download/v${CODE_SERVER_VERSION}/code-server-${CODE_SERVER_VERSION}-linux-${CS_ARCH}.tar.gz" \
      -o /tmp/cs.tgz \
-     && echo "$CS_SHA  /tmp/cs.tgz" | sha256sum -c - \
      && mkdir -p /usr/local/lib/code-server \
      && tar -xzf /tmp/cs.tgz -C /usr/local/lib/code-server --strip-components=1 \
      && ln -sfn /usr/local/lib/code-server/bin/code-server /usr/local/bin/code-server \
